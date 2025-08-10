@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Technician Requests{% endblock %}
+{% block content %}
+<h2>All Equipment Requests</h2>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Request ID</th>
+            <th>Student Username</th>
+            <th>Title</th>
+            <th>Equipment</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Comment</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for req in requests %}
+        <tr>
+            <td>{{ req.request_id }}</td>
+            <td>{{ req.username }}</td>
+            <td>{{ req.title }}</td>
+            <td>{{ req.equipment_name }}</td>
+            <td>{{ req.request_quantity }}</td>
+            <td>{{ req.status }}</td>
+            <td>{{ req.comment or '' }}</td>
+            <td>
+                {% if req.status == 'pending' %}
+                <form method="POST" action="{{ url_for('technician_action', request_id=req.request_id) }}">
+                    <input type="text" name="comment" placeholder="Add comment (optional)" /><br>
+                    <button type="submit" name="action" value="approve">Approve</button>
+                    <button type="submit" name="action" value="deny">Deny</button>
+                </form>
+                {% else %}
+                No actions available
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

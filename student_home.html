@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Student Home{% endblock %}
+{% block content %}
+<div class="student-page-container">
+  <div class="student-main-layout">
+
+    <!-- Sidebar: Alphabetic Equipment Panel -->
+    <div class="student-equipment-sidebar">
+      <form id="requestForm">
+        {% for letter, items in grouped_equipment.items() %}
+        <div class="student-category-block">
+          <button type="button" class="dropdown-btn" onclick="toggleDropdown('{{ letter }}')">{{ letter }}</button>
+          <div class="dropdown-content" id="dropdown-{{ letter }}">
+            {% for eq in items %}
+            <div class="student-equip-row">
+              <input type="checkbox" class="equip-box" name="equipment_ids" value="{{ eq.equipment_id }}"
+                     data-equipname="{{ eq.equipment_name }}"
+                     data-available="{{ eq.quantity }}"
+                     onclick="addOrRemoveItem(this)">
+              <span>{{ eq.equipment_name }}</span>
+              <span class="equip-available">{{ eq.quantity }} currently available</span>
+              <input type="number" name="quantity_{{ eq.equipment_id }}" class="equip-qty"
+                     min="1" max="{{ eq.quantity }}" value="1" disabled>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+        <button type="button" class="student-add-btn" onclick="addSelectedToRequest()">Add to request</button>
+      </form>
+    </div>
+
+    <!-- Main pane: Request form + preview -->
+    <div class="student-main-content">
+      <div style="display:flex; justify-content:flex-end;">
+        <form method="GET" action="{{ url_for('logout') }}">
+          <button type="submit" class="logout-btn">Log out</button>
+        </form>
+      </div>
+      <form id="finalForm" method="POST" action="{{ url_for('make_request') }}">
+        <label for="title" style="font-weight:600;">Title:</label>
+        <input type="text" id="title" name="title" required style="width:260px;"><br><br>
+        <label style="font-weight:600;">Selected Equipment:</label>
+        <div id="requestPreview" class="student-request-preview">
+          <em>No equipment selected.</em>
+        </div>
+        <input type="hidden" id="selected_equipment_data" name="selected_equipment_data">
+        <button type="submit" class="send-btn">Send request</button>
+      </form>
+    </div>
+  </div>
+
+  <hr>
+  <h3>Your Previous Requests</h3>
+  {% if requests %}
+  <div style="overflow-x:auto">
+    <table class="student-req-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Equipment</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Comment</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for request in requests %}
+        <tr>
+          <td>{{ request.title }}</td>
+          <td>{{ request.equipment_name }}</td>
+          <td>{{ request.request_quantity }}</td>
+          <td>{{ request.status }}</td>
+          <td>{{ request.comment or '' }}</td>
+          <td>
+            {% if request.status in ['Approved', 'Denied'] %}
+            <form method="POST" action="{{ url_for('remove_request', request_id=request.request_id) }}"
+                  style="display:inline;" onsubmit="return confirm('Remove this request?');">
+              <button type="submit">Remove</button>
+            </form>
+            {% else %}
+            -
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>You have no previous equipment requests.</p>
+  {% endif %}
+
+  <script>
+    function toggleDropdown(letter) {
+      var content = document.getElementById('dropdown-' + letter);
+      content.style.display = (content.style.display === "none" || !content.style.display) ? "block" : "none";
+    }
+    function addOrRemoveItem(checkbox) {
+      var qtyInput = checkbox.parentNode.querySelector('.equip-qty');
+      qtyInput.disabled = !checkbox.checked;
+      if (!checkbox.checked) qtyInput.value = 1;
+    }
+    let selectedEquipment = {};
+    function addSelectedToRequest() {
+        selectedEquipment = {};
+        let checkboxes = document.querySelectorAll('.equip-box:checked');
+        checkboxes.forEach(function(cb) {
+            let eqid = cb.value;
+            let eqname = cb.getAttribute('data-equipname');
+            let available = cb.getAttribute('data-available');
+            let qty = cb.parentNode.querySelector('.equip-qty').value;
+            selectedEquipment[eqid] = { eqid: eqid, name: eqname, available: available, qty: qty };
+        });
+        let preview = document.getElementById('requestPreview');
+        if (Object.keys(selectedEquipment).length === 0) {
+            preview.innerHTML = "<em>No equipment selected.</em>";
+        } else {
+            let html = '<ul style="margin:0; padding-left:21px;">';
+            for (let eid in selectedEquipment) {
+                html += '<li><b>' + selectedEquipment[eid].name + '</b> (' + 
+                        selectedEquipment[eid].qty + ' requested, ' + 
+                        selectedEquipment[eid].available + ' available)</li>';
+            }
+            html += '</ul>';
+            preview.innerHTML = html;
+        }
+        document.getElementById('selected_equipment_data').value = JSON.stringify(selectedEquipment);
+    }
+    document.getElementById('finalForm').onsubmit = function() {
+        addSelectedToRequest();
+        if (!document.getElementById('selected_equipment_data').value || document.getElementById('selected_equipment_data').value === '{}') {
+            alert('Please select at least one equipment and set quantity.');
+            return false;
+        }
+        return true;
+    };
+  </script>
+
+</div>
+{% endblock %}

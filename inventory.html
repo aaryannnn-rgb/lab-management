@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+<h2>Current Equipment Inventory</h2>
+
+<a href="{{ url_for('add_equipment') }}">
+    <button>Add New Equipment</button>
+</a>
+<br><br>
+
+<div class="inventory-list">
+    {% for letter, items in grouped_equipment.items() %}
+        <div class="alphabet-section">
+            <button class="dropdown-btn" onclick="toggleDropdown('{{ letter }}')">{{ letter }}</button>
+            <div class="dropdown-content" id="dropdown-{{ letter }}" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Equipment ID</th>
+                            <th>Equipment Name</th>
+                            <th>Available Quantity</th>
+                            <th>Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in items %}
+                        <tr>
+                            <td>{{ e.equipment_id }}</td>
+                            <td>{{ e.equipment_name }}</td>
+                            <td>{{ e.quantity }}</td>
+                            <td>
+                                <form method="GET" action="{{ url_for('edit_equipment', equipment_id=e.equipment_id) }}">
+                                    <button type="submit">Edit</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+function toggleDropdown(letter) {
+    var content = document.getElementById('dropdown-' + letter);
+    if (content.style.display === "none") {
+        content.style.display = "block";
+    } else {
+        content.style.display = "none";
+    }
+}
+</script>
+{% endblock %}

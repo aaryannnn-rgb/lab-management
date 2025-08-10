@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add New Student{% endblock %}
+{% block content %}
+<h2>Add New Student</h2>
+<form method="POST" action="{{ url_for('add_student') }}">
+    <label for="username">Username:</label><br>
+    <input type="text" name="username" required maxlength="80"><br><br>
+    <label for="password">Password:</label><br>
+    <input type="password" name="password" required minlength="6"><br><br>
+    <label for="confirm_password">Confirm Password:</label><br>
+    <input type="password" name="confirm_password" required minlength="6"><br><br>
+    <button type="submit">Add Student</button>
+    <a href="{{ url_for('technician_home') }}" style="margin-left: 20px;">Cancel</a>
+</form>
+{% endblock %}

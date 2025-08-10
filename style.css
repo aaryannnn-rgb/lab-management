@@ -1,0 +1,211 @@
+/* === GLOBAL STYLES (Apply to all pages) === */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f7;
+    margin: 0; padding: 0;
+}
+
+.container {
+    width: 90vw;
+    max-width: 1100px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.08);
+}
+
+h1, h2, h3 {
+    color: #2f4f4f;
+}
+
+form input[type=text],
+form input[type=password],
+form select,
+form input[type=number],
+form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+form input[type=submit], button {
+    background-color: #2f4f4f;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form input[type=submit]:hover, button:hover {
+    background-color: #1c2f2f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+table th {
+    background-color: #2f4f4f;
+    color: white;
+}
+
+.flash { padding: 10px; margin-bottom: 20px; border-radius: 5px; }
+.flash.success { background-color: #d4edda; color: #155724; }
+.flash.error   { background-color: #f8d7da; color: #721c24; }
+.flash.info    { background-color: #d1ecf1; color: #0c5460; }
+
+nav { margin-bottom: 20px; }
+nav a {
+    margin-right: 15px;
+    color: #2f4f4f;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+
+/* === WIDGETS (dropdowns used on multiple pages) === */
+.dropdown-btn {
+    background-color: #2f4f4f;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    width: 42px;
+}
+.dropdown-btn:hover { background-color: #1c2f2f; }
+.dropdown-content {
+    display: none;
+    padding: 6px 0 6px 10px;
+    margin-bottom: 10px;
+    background: #f8fbff;
+    border-radius: 3px;
+}
+.alphabet-section, .student-category-block { margin-bottom: 8px; }
+
+/* === STUDENT PAGE ONLY === */
+.student-page-container {
+    width: 98vw;
+    max-width: 1800px;
+    min-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 12px 18px 22px 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(0,0,0,0.04);
+}
+.student-main-layout {
+    display: flex;
+    min-height: 450px;
+    min-width: 790px;
+    height: calc(100vh - 120px);
+    gap: 32px;
+}
+.student-equipment-sidebar {
+    flex: 1 1 0;
+    min-width: 280px;
+    max-width: 375px;
+    overflow-y: auto;
+    border-right: 2px solid #e3e5ed;
+    background: #fafdff;
+    padding: 18px 14px 12px 6px;
+}
+.student-main-content {
+    flex: 2 1 0;
+    padding: 22px 20px;
+}
+.student-equip-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+.equip-available {
+    flex: 1 1 auto;
+    color: #666;
+    margin-left: 10px;
+    font-size: 13px;
+}
+.equip-qty {
+    width: 46px;
+    margin-left: 8px;
+    font-size: 14px;
+}
+.student-add-btn {
+    margin-top: 9px;
+    background: #2f4f4f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+.student-request-preview {
+    background: #f3f6fa;
+    border: 1px solid #ccc;
+    min-height: 110px;
+    padding: 10px 9px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+.student-req-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+.student-req-table th, .student-req-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+.student-req-table th {
+    background: #2f4f4f;
+    color: #fff;
+    font-weight: 600;
+}
+.logout-btn {
+    background: #be4949;
+    color: #fff;
+    padding: 6px 20px;
+    border: none;
+    border-radius: 4px;
+}
+.logout-btn:hover {
+    background: #922626;
+}
+.send-btn {
+    background: #166b16;
+    color: #fff;
+    padding: 10px 19px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+}
+.send-btn:hover {
+    background: #115a11;
+}
+
+/* === RESPONSIVE ADJUSTMENTS === */
+@media (max-width: 1100px) {
+    .student-page-container {
+        width: 100vw;
+        min-width: 0;
+        padding: 5px 3vw;
+    }
+}
+@media (max-width: 900px) {
+    .student-main-layout { flex-direction: column; height: auto; }
+    .student-main-content { padding: 13px 6px 2px 13px; }
+    .student-equipment-sidebar { max-width: none; min-width: 0; border-right: none; border-bottom: 1.5px solid #e4e4e4; }
+}

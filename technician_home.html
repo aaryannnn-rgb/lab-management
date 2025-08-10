@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Technician Dashboard{% endblock %}
+{% block content %}
+<h2>Lab Technician Dashboard</h2>
+
+<!-- Button to view all requests -->
+<a href="{{ url_for('technician_requests') }}" 
+   style="display: inline-block; margin-bottom: 15px; padding: 8px 16px; background-color: #2f4f4f; color: white; text-decoration: none; border-radius: 4px;">
+    View All Requests
+</a>
+
+<!-- Button to add new student -->
+<a href="{{ url_for('add_student') }}" 
+   style="display: inline-block; margin-bottom: 15px; margin-left: 10px; padding: 8px 16px; background-color: #2f4f4f; color: white; text-decoration: none; border-radius: 4px;">
+    Add New Student
+</a>
+
+{% if requests %}
+    <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Student Username</th>
+                <th>Equipment</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Comment</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for req in requests %}
+            <tr>
+                <td>{{ req.request_id }}</td>
+
+                {# Fallback: show user.username if relationship exists, else stored username #}
+                <td>{{ req.user.username if req.user else req.username }}</td>
+
+                {# Fallback for equipment #}
+                <td>{{ req.equipment.equipment_name if req.equipment else req.equipment_name }}</td>
+
+                <td>{{ req.request_quantity }}</td>
+                <td>{{ req.status }}</td>
+                <td>{{ req.comment or '' }}</td>
+                <td>
+                    {% if req.status.lower() == 'pending' %}
+                    <form method="POST" action="{{ url_for('technician_action', request_id=req.request_id) }}">
+                        <input type="text" name="comment" placeholder="Leave comment (optional)" />
+                        <br/><br/>
+                        <button type="submit" name="action" value="approve">Approve</button>
+                        <button type="submit" name="action" value="deny">Deny</button>
+                    </form>
+                    {% else %}
+                    <em>Processed</em>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No pending requests found.</p>
+{% endif %}
+
+{% endblock %}

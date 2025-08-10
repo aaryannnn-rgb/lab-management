@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Equipment Request Form{% endblock %}
+{% block content %}
+<h2>Equipment Request Form</h2>
+
+<form method="POST" action="{{ url_for('make_request') }}">
+    <label for="title">Request Title:</label><br/>
+    <input type="text" id="title" name="title" required /><br/><br/>
+
+    <label for="equipment_id">Select Equipment:</label><br/>
+    <select id="equipment_id" name="equipment_id" required>
+        {% for equipment in equipment_list %}
+            <option value="{{ equipment.equipment_id }}">
+                {{ equipment.equipment_name }} (Available: {{ equipment.quantity }})
+            </option>
+        {% endfor %}
+    </select><br/><br/>
+
+    <label for="request_quantity">Quantity:</label><br/>
+    <input type="number" id="request_quantity" name="request_quantity" min="1" required /><br/><br/>
+
+    <input type="submit" value="Submit Request" />
+</form>
+
+<a href="{{ url_for('student_home') }}">Back to Home</a>
+{% endblock %}

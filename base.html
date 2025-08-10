@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Lab Equipment Request System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="container">
+    <nav>
+        {% if session.get('userid') %}
+            Logged in as <strong>{{ session.get('username') }}</strong> |
+            {% if session.get('lab_tech') %}
+                <a href="{{ url_for('technician_home') }}">Dashboard</a>
+                <a href="{{ url_for('view_inventory') }}">Inventory</a>
+            {% else %}
+                <a href="{{ url_for('student_home') }}">Home</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
